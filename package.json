@@ -1,7 +1,7 @@
 {
   "name": "fujplay",
   "productName": "FujPlay",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "FujPlay – små hurtigspill: reaksjonstid, stopp på tiden og klikk-rush.",
   "main": "main.js",
   "author": "FujPlay",
@@ -39,7 +39,7 @@
         }
       ],
       "icon": "build/icon.ico",
-      "artifactName": "FujPlay-Setup-${version}.${ext}"
+      "artifactName": "FujPlay-Setup.${ext}"
     },
     "nsis": {
       "oneClick": false,

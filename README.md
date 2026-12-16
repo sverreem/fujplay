@@ -10,8 +10,13 @@ Små hurtigspill for Windows:
 
 ## Last ned
 
-Gå til [Releases](../../releases/latest) og last ned `FujPlay-Setup-x.y.z.exe`.
-Appen oppdaterer seg selv når en ny versjon kommer.
+<p align="center">
+  <a href="https://github.com/sverreem/fujplay/releases/latest/download/FujPlay-Setup.exe"><img src="docs/last-ned-windows.svg" alt="Last ned FujPlay for Windows" width="340"></a>
+</p>
+
+<p align="center">Windows 10 og 11 · 64-bit · Oppdaterer seg selv automatisk</p>
+
+> Hvis Windows viser «Windows beskyttet PCen», trykk **Mer info** og så **Kjør likevel**.
 
 ## Utvikling
 
@@ -26,7 +31,7 @@ npm start
 2. Øk versjonen i `package.json`, for eksempel fra `1.0.0` til `1.1.0`.
 3. Commit og push til `main`.
 
-GitHub Actions bygger da `FujPlay-Setup-x.y.z.exe` på Windows og legger den i Releases.
+GitHub Actions bygger da `FujPlay-Setup.exe` på Windows og legger den i Releases.
 Alle som har FujPlay installert får oppdateringen automatisk.
 
 ## Nettside
