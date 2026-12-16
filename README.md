@@ -7,6 +7,8 @@ Små hurtigspill for Windows:
 1. **Reaksjonstid** – trykk så fort du kan når feltet blir grønt.
 2. **Stopp på tiden** – stopp klokka på nøyaktig riktig sekund.
 3. **Klikk-rush** – flest mulig trykk før tiden er ute.
+4. **Stopp i sonen** – stopp streken i det grønne feltet, som blir mindre for hvert treff.
+5. **Husk rekkefølgen** – gjenta fargene i riktig rekkefølge, én til for hver runde.
 
 ## Last ned
 
