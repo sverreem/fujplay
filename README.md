@@ -23,15 +23,13 @@ npm start
 ## Lage en ny versjon (som brukerne får automatisk)
 
 1. Gjør endringene (spillene ligger i `app/index.html`).
-2. Øk versjonen og lag en tag:
+2. Øk versjonen i `package.json`, for eksempel fra `1.0.0` til `1.1.0`.
+3. Commit og push til `main`.
 
-```bash
-npm version patch
-```
-
-```bash
-git push --follow-tags
-```
-
-GitHub Actions bygger da `FujPlay-Setup.exe` på Windows og legger den i Releases.
+GitHub Actions bygger da `FujPlay-Setup-x.y.z.exe` på Windows og legger den i Releases.
 Alle som har FujPlay installert får oppdateringen automatisk.
+
+## Nettside
+
+Nettsiden ligger i `docs/` og publiseres med GitHub Pages
+(Settings → Pages → Source: **GitHub Actions**).

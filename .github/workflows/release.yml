@@ -1,8 +1,11 @@
 name: Bygg og publiser Windows-installer
 
+# Kjører når versjonen i package.json endres på main.
+# Lager en ny release (v<versjon>) med FujPlay-Setup.exe som appene oppdaterer seg fra.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['package.json']
   workflow_dispatch:
 
 permissions:
@@ -17,8 +20,24 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - name: Finnes denne versjonen allerede?
+        id: check
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Versjon $V er allerede publisert – hopper over."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.check.outputs.exists == 'false'
+        run: npm ci
       - name: Bygg FujPlay-Setup.exe og last opp til Releases
+        if: steps.check.outputs.exists == 'false'
         run: npx electron-builder --win --publish always
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
