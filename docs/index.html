@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FujPlay – last ned for Windows</title>
+<meta name="description" content="FujPlay er en gratis samling hurtigspill for Windows: test reaksjonstiden, stopp klokka på riktig tid og se hvor fort du kan klikke.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2438ff;--navy:#10133a;--sun:#ffd23f;--pink:#ff5fa8;--go:#18c964}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.55 Rubik,system-ui,sans-serif;color:var(--navy);background:#fff;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;gap:12px;padding:18px 0;color:#fff;font-weight:900;font-size:24px}
+nav img{width:40px;height:40px;border-radius:10px;box-shadow:0 0 0 3px #fff}
+nav b{color:var(--sun)}
+nav a{margin-left:auto;font-size:16px;font-weight:700;text-decoration:none;opacity:.9}
+.hero{background:var(--blue);color:#fff;padding-bottom:64px}
+.hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-top:30px}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.03;margin:0 0 16px;font-weight:900}
+.lead{font-size:19px;max-width:46ch;opacity:.95;margin:0 0 28px}
+.dl{display:inline-flex;align-items:center;gap:12px;background:var(--sun);color:var(--navy);font-weight:900;font-size:20px;padding:16px 26px;border-radius:16px;text-decoration:none;box-shadow:0 6px 0 var(--navy)}
+.dl:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--navy)}
+.dl:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.meta{margin-top:14px;font-size:15px;opacity:.85}
+.big{width:100%;max-width:420px;justify-self:center;filter:drop-shadow(0 20px 30px rgba(0,0,0,.3))}
+section{padding:64px 0}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 24px;font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{border-radius:22px;padding:26px;color:#fff;min-height:200px}
+.card h3{margin:0 0 8px;font-size:26px}
+.card p{margin:0;font-weight:500}
+.steps{display:grid;gap:14px;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;background:#f1f2ff;border-radius:18px;padding:18px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--blue);color:#fff;font-weight:900;font-size:24px}
+.steps b{display:block;font-size:19px}
+.upd{background:var(--navy);color:#fff}
+.upd p{max-width:62ch;font-size:18px;margin:0}
+footer{background:var(--navy);color:#fff;opacity:.95;padding:24px 0 40px;font-size:15px;border-top:1px solid rgba(255,255,255,.15)}
+@media(max-width:760px){.hg{grid-template-columns:1fr}.big{max-width:240px;grid-row:1}}
+@media(prefers-reduced-motion:reduce){.dl:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="w">
+    <nav><img src="logo.png" alt=""><span>Fuj<b>Play</b></span><a id="gh" href="#">GitHub</a></nav>
+    <div class="hg">
+      <div>
+        <h1>Tre raske spill. Én app.</h1>
+        <p class="lead">Test reaksjonstiden, stopp klokka på riktig sekund og se hvor fort du kan klikke. Gratis for Windows – og appen oppdaterer seg selv.</p>
+        <a class="dl" id="dl" href="#">
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Last ned for Windows
+        </a>
+        <div class="meta" id="meta">Windows 10 og 11 · 64-bit</div>
+      </div>
+      <img class="big" src="logo.svg" alt="FujPlay-logo: en gul play-knapp med et lyn">
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="w">
+    <h2>Spillene</h2>
+    <div class="cards">
+      <div class="card" style="background:var(--go)"><h3>Reaksjonstid</h3><p>Vent til feltet blir grønt, og trykk så fort du kan. Hvor mange millisekunder klarer du?</p></div>
+      <div class="card" style="background:var(--sun);color:var(--navy)"><h3>Stopp på tiden</h3><p>Stopp klokka på 3, 5, 7 eller 10 sekunder – etter at den har blitt skjult.</p></div>
+      <div class="card" style="background:var(--pink)"><h3>Klikk-rush</h3><p>Så mange trykk som mulig på 5, 10 eller 30 sekunder.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="w">
+    <h2>Slik installerer du</h2>
+    <ol class="steps">
+      <li><div><b>Last ned FujPlay-Setup.exe</b>Trykk på den gule knappen øverst.</div></li>
+      <li><div><b>Åpne filen</b>Hvis Windows viser «Windows beskyttet PCen», trykk <i>Mer info</i> og så <i>Kjør likevel</i>. Det kommer fordi appen er ny og ikke signert.</div></li>
+      <li><div><b>Følg installasjonsveiviseren</b>Velg mappe og trykk Installer. FujPlay får snarvei på skrivebordet og i startmenyen.</div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="upd">
+  <div class="w">
+    <h2>Oppdaterer seg selv</h2>
+    <p>Når en ny versjon med flere spill kommer, laster FujPlay den ned i bakgrunnen og spør om du vil starte på nytt. Du trenger aldri å laste ned på nytt.</p>
+  </div>
+</section>
+<footer><div class="w">FujPlay · Laget med Electron</div></footer>
+
+<script>
+{
+  // Finn repoet fra adressen (brukernavn.github.io/repo) og hent siste versjon
+  const owner = location.hostname.split('.')[0];
+  const repo = location.pathname.split('/').filter(Boolean)[0] || 'fujplay';
+  const base = 'https://github.com/' + owner + '/' + repo;
+  const dl = document.getElementById('dl');
+  document.getElementById('gh').href = base;
+  dl.href = base + '/releases/latest';
+  fetch('https://api.github.com/repos/' + owner + '/' + repo + '/releases/latest')
+    .then(r => r.ok ? r.json() : null)
+    .then(rel => {
+      if (!rel) return;
+      const exe = (rel.assets || []).find(a => /\.exe$/i.test(a.name));
+      if (exe) {
+        dl.href = exe.browser_download_url;
+        document.getElementById('meta').textContent =
+          'Versjon ' + String(rel.tag_name).replace(/^v/, '') + ' · ' + Math.round(exe.size / 1048576) + ' MB · Windows 10 og 11';
+      }
+    })
+    .catch(() => {});
+}
+</script>
+</body>
+</html>

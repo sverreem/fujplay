@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FujPlay</title>
+<meta name="claude:search" content="FujPlay er en samling små hurtigspill: test reaksjonstiden din, prøv å stoppe en klokke på nøyaktig riktig tid, og se hvor mange ganger du kan trykke på kort tid. Fargerik arkadestil med en hjemskjerm der du velger spill og kan gå tilbake. Ligner reaksjonstester og klikk-hastighetstester (CPS-test).">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<style>
+@font-face{font-family:Rubik;font-weight:500;src:url(fonts/rubik-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Rubik;font-weight:700;src:url(fonts/rubik-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Rubik;font-weight:900;src:url(fonts/rubik-latin-900-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#2438ff,#0f1660);--card:light-dark(#fff,#1b2380);--ink:light-dark(#10133a,#f3f4ff);--on:#fff;--sun:#ffd23f;--pink:#ff5fa8;--go:#18c964;--stop:#ff4d3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;font-weight:700}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.logo{font-weight:900;font-size:clamp(36px,7vw,52px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.logo b{color:var(--sun)}
+.back{background:#fff;color:#10133a}
+.hero{margin:18px 0 22px;font-size:18px;max-width:60ch;opacity:.92}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.game{background:var(--card);color:var(--ink);text-align:left;padding:0;overflow:hidden;border-radius:22px;display:flex;flex-direction:column;box-shadow:0 8px 0 rgba(0,0,0,.25);transition:transform .12s}
+.game:hover{transform:translateY(-4px)}
+.game .art{height:150px;display:grid;place-items:center}
+.game .art svg{width:110px;height:110px}
+.game .txt{padding:16px 18px 20px}
+.game h2{margin:0 0 4px;font-size:24px;line-height:1.1}
+.game p{margin:0;font-weight:500;opacity:.8;font-size:15px}
+.game .best{margin-top:10px;font-size:14px;font-weight:700;color:var(--bg)}
+:root[data-theme=dark] .game .best{color:var(--sun)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .game .best{color:var(--sun)}}
+.view{display:none}.view.on{display:block}
+h1.t{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:16px 0 6px;font-weight:900}
+.sub{margin:0 0 16px;opacity:.9}
+.pad{border-radius:26px;min-height:min(56vh,460px);display:grid;place-items:center;text-align:center;padding:24px;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer;color:#fff;box-shadow:inset 0 -10px 0 rgba(0,0,0,.18)}
+.pad .big{font-size:clamp(44px,11vw,96px);font-weight:900;line-height:1}
+.pad .msg{font-size:clamp(20px,4vw,28px);font-weight:700;margin-top:10px}
+.pad .hint{font-size:15px;opacity:.85;margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+.chip{background:rgba(255,255,255,.18);color:#fff}
+.chip[aria-pressed=true]{background:var(--sun);color:#10133a}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:16px}
+.stat{background:rgba(255,255,255,.14);border-radius:16px;padding:12px 16px}
+.stat span{display:block;font-size:14px;opacity:.85}
+.stat strong{font-size:28px;font-weight:900}
+.hist{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hist i{font-style:normal;background:rgba(255,255,255,.14);border-radius:10px;padding:4px 10px;font-size:15px}
+label.tg{display:flex;gap:8px;align-items:center;font-weight:500;min-height:44px}
+label.tg input{width:22px;height:22px}
+footer{margin-top:28px;font-size:14px;opacity:.75}
+@media(prefers-reduced-motion:reduce){.game{transition:none}.game:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="logo"><img src="logo.png" alt="" width="48" height="48" style="vertical-align:-6px;margin-right:12px;border-radius:12px;box-shadow:0 0 0 3px #fff">Fuj<b>Play</b></p>
+  <button class="back" id="back" hidden>← Hjem</button>
+</header>
+
+<section class="view" id="v-hjem">
+  <p class="hero">Velg et spill. Rekordene dine lagres på denne PC-en.</p>
+  <div class="grid">
+    <button class="game" data-go="reaksjon">
+      <div class="art" style="background:var(--go)"><svg viewBox="0 0 100 100"><path d="M58 6 22 56h24l-8 38 40-54H54z" fill="#fff" stroke="#10133a" stroke-width="5" stroke-linejoin="round"/></svg></div>
+      <div class="txt"><h2>Reaksjonstid</h2><p>Vent på grønt – og trykk så fort du kan.</p><div class="best" id="b-reaksjon"></div></div>
+    </button>
+    <button class="game" data-go="stopp">
+      <div class="art" style="background:var(--sun)"><svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="34" fill="#fff" stroke="#10133a" stroke-width="5"/><rect x="42" y="8" width="16" height="10" rx="3" fill="#10133a"/><path d="M50 56V32" stroke="#ff4d3d" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="56" r="5" fill="#10133a"/></svg></div>
+      <div class="txt"><h2>Stopp på tiden</h2><p>Stopp klokka på nøyaktig riktig sekund – uten å se den.</p><div class="best" id="b-stopp"></div></div>
+    </button>
+    <button class="game" data-go="klikk">
+      <div class="art" style="background:var(--pink)"><svg viewBox="0 0 100 100"><path d="M38 20v46l-10-9-8 8 22 23h34l8-30-28-8V20a9 9 0 0 0-18 0z" fill="#fff" stroke="#10133a" stroke-width="5" stroke-linejoin="round"/><path d="M14 22l8 6M10 40h10M26 8l4 9" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div>
+      <div class="txt"><h2>Klikk-rush</h2><p>Hvor mange trykk klarer du før tiden er ute?</p><div class="best" id="b-klikk"></div></div>
+    </button>
+  </div>
+  <footer>Flere spill kommer senere. <span id="ver"></span></footer>
+</section>
+
+<section class="view" id="v-reaksjon">
+  <h1 class="t">Reaksjonstid</h1>
+  <p class="sub">Trykk på feltet (eller mellomrom). Når det blir grønt: trykk!</p>
+  <div class="pad" id="r-pad" tabindex="0"><div><div class="big" id="r-big">Start</div><div class="msg" id="r-msg">Trykk for å begynne</div></div></div>
+  <div class="stats">
+    <div class="stat"><span>Siste</span><strong id="r-last">–</strong></div>
+    <div class="stat"><span>Snitt (siste 5)</span><strong id="r-avg">–</strong></div>
+    <div class="stat"><span>Rekord</span><strong id="r-best">–</strong></div>
+  </div>
+  <div class="hist" id="r-hist"></div>
+</section>
+
+<section class="view" id="v-stopp">
+  <h1 class="t">Stopp på tiden</h1>
+  <p class="sub">Start klokka og stopp den så nær måltiden som mulig.</p>
+  <div class="row" id="s-targets"></div>
+  <label class="tg"><input type="checkbox" id="s-hide" checked> Skjul klokka etter 1 sekund</label>
+  <div class="pad" id="s-pad" tabindex="0" style="background:#10133a"><div><div class="big" id="s-big">0,000</div><div class="msg" id="s-msg">Trykk for å starte</div><div class="hint" id="s-hint"></div></div></div>
+  <div class="stats">
+    <div class="stat"><span>Mål</span><strong id="s-goal">–</strong></div>
+    <div class="stat"><span>Siste avvik</span><strong id="s-last">–</strong></div>
+    <div class="stat"><span>Rekord (minst avvik)</span><strong id="s-best">–</strong></div>
+  </div>
+</section>
+
+<section class="view" id="v-klikk">
+  <h1 class="t">Klikk-rush</h1>
+  <p class="sub">Velg tid. Klokka starter på første trykk.</p>
+  <div class="row" id="k-times"></div>
+  <div class="pad" id="k-pad" tabindex="0" style="background:var(--pink)"><div><div class="big" id="k-big">0</div><div class="msg" id="k-msg">Trykk for å starte</div><div class="hint" id="k-hint"></div></div></div>
+  <div class="stats">
+    <div class="stat"><span>Tid igjen</span><strong id="k-left">–</strong></div>
+    <div class="stat"><span>Trykk per sekund</span><strong id="k-cps">–</strong></div>
+    <div class="stat"><span>Rekord</span><strong id="k-best">–</strong></div>
+  </div>
+</section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('fujplay-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('fujplay-'+k,JSON.stringify(v))}catch(e){}}};
+const fmt=(n,d=3)=>n.toFixed(d).replace('.',',');
+const now=()=>performance.now();
+const views=['hjem','reaksjon','stopp','klikk'];
+let cur='hjem';
+
+function show(){
+  const h=location.hash.slice(1);
+  const v=views.includes(h)?h:'hjem';
+  leave(cur);cur=v;
+  for(const x of views)$('v-'+x).classList.toggle('on',x===v);
+  $('back').hidden=v==='hjem';
+  if(v==='hjem')home();
+  window.scrollTo(0,0);
+}
+function leave(v){if(v==='reaksjon')rReset();if(v==='stopp')sReset();if(v==='klikk')kReset()}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>location.hash=b.dataset.go));
+$('back').addEventListener('click',()=>location.hash='hjem');
+window.addEventListener('hashchange',show);
+
+function home(){
+  const r=store.get('reaksjon',null);
+  $('b-reaksjon').textContent=r?'Rekord: '+Math.round(r)+' ms':'Ingen rekord ennå';
+  const s=store.get('stopp',{});const sv=Object.values(s);
+  $('b-stopp').textContent=sv.length?'Beste avvik: '+fmt(Math.min(...sv))+' s':'Ingen rekord ennå';
+  const k=store.get('klikk',{});const ks=Object.entries(k);
+  $('b-klikk').textContent=ks.length?'Rekord: '+ks.map(([t,n])=>n+' trykk / '+t+' s').join(', '):'Ingen rekord ennå';
+}
+
+function tap(el,fn){
+  el.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();fn()});
+  el.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();fn()}});
+}
+document.addEventListener('keydown',e=>{
+  if(e.key!==' '||e.repeat||cur==='hjem'||e.target.matches('button,input'))return;
+  const p=$({reaksjon:'r-pad',stopp:'s-pad',klikk:'k-pad'}[cur]);
+  if(e.target!==p){e.preventDefault();p.focus();p.dispatchEvent(new KeyboardEvent('keydown',{key:' '}))}
+});
+
+/* 1. Reaksjonstid */
+let rState='idle',rTimer=0,rStart=0,rTimes=[];
+const rPad=$('r-pad');
+function rSet(bg,big,msg){rPad.style.background=bg;$('r-big').textContent=big;$('r-msg').textContent=msg}
+function rReset(){clearTimeout(rTimer);rState='idle';rSet('#10133a','Start','Trykk for å begynne')}
+function rStats(){
+  const b=store.get('reaksjon',null);
+  $('r-best').textContent=b?Math.round(b)+' ms':'–';
+  const l=rTimes.slice(-5);
+  $('r-avg').textContent=l.length?Math.round(l.reduce((a,c)=>a+c,0)/l.length)+' ms':'–';
+  $('r-last').textContent=rTimes.length?Math.round(rTimes.at(-1))+' ms':'–';
+  $('r-hist').innerHTML=rTimes.slice(-10).map(t=>'<i>'+Math.round(t)+' ms</i>').join('');
+}
+tap(rPad,()=>{
+  if(rState==='idle'||rState==='done'||rState==='early'){
+    rState='wait';rSet('var(--stop)','Vent…','Trykk når det blir grønt');
+    rTimer=setTimeout(()=>{rState='go';rStart=now();rSet('var(--go)','TRYKK!','Nå!')},1500+Math.random()*3000);
+  }else if(rState==='wait'){
+    clearTimeout(rTimer);rState='early';rSet('#ff9f1c','For tidlig!','Trykk for å prøve igjen');
+  }else if(rState==='go'){
+    const t=now()-rStart;rState='done';rTimes.push(t);
+    const b=store.get('reaksjon',null);const rec=b==null||t<b;
+    if(rec)store.set('reaksjon',t);
+    rSet('#10133a',Math.round(t)+' ms',rec?'Ny rekord! Trykk for å spille igjen':'Trykk for å spille igjen');
+    rStats();
+  }
+});
+
+/* 2. Stopp på tiden */
+const goals=[3,5,7,10];let sGoal=5,sState='idle',sStart=0,sRaf=0;
+$('s-targets').innerHTML=goals.map(g=>'<button class="chip" data-g="'+g+'">'+g+' sekunder</button>').join('');
+$('s-targets').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;sGoal=+b.dataset.g;sReset()});
+function sReset(){
+  cancelAnimationFrame(sRaf);sState='idle';
+  document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===sGoal));
+  $('s-pad').style.background='#10133a';
+  $('s-big').textContent='0,000';$('s-msg').textContent='Trykk for å starte';$('s-hint').textContent='Mål: '+sGoal+' sekunder';
+  $('s-goal').textContent=sGoal+' s';
+  const b=store.get('stopp',{})[sGoal];$('s-best').textContent=b!=null?fmt(b)+' s':'–';
+}
+function sTick(){
+  const t=(now()-sStart)/1000;
+  $('s-big').textContent=$('s-hide').checked&&t>1?'?,???':fmt(t);
+  sRaf=requestAnimationFrame(sTick);
+}
+tap($('s-pad'),()=>{
+  if(sState!=='run'){
+    sState='run';sStart=now();$('s-pad').style.background='#2a7fff';
+    $('s-msg').textContent='Trykk for å stoppe';$('s-hint').textContent='Mål: '+sGoal+' sekunder';
+    sTick();
+  }else{
+    cancelAnimationFrame(sRaf);sState='done';
+    const t=(now()-sStart)/1000,d=t-sGoal,a=Math.abs(d);
+    $('s-big').textContent=fmt(t);
+    const all=store.get('stopp',{});const rec=all[sGoal]==null||a<all[sGoal];
+    if(rec){all[sGoal]=a;store.set('stopp',all)}
+    const word=a<0.02?'Perfekt!':a<0.1?'Veldig bra!':a<0.3?'Bra!':a<1?'Nesten…':'Langt unna!';
+    $('s-pad').style.background=a<0.1?'var(--go)':a<0.5?'#ff9f1c':'var(--stop)';
+    $('s-msg').textContent=word+' '+(d<0?fmt(a)+' s for tidlig':fmt(a)+' s for sent');
+    $('s-hint').textContent=(rec?'Ny rekord! ':'')+'Trykk for å prøve igjen';
+    $('s-last').textContent=fmt(a)+' s';
+    $('s-best').textContent=fmt(all[sGoal])+' s';
+  }
+});
+
+/* 3. Klikk-rush */
+const durs=[5,10,30];let kDur=10,kState='idle',kCount=0,kStart=0,kRaf=0,kLock=0;
+$('k-times').innerHTML=durs.map(d=>'<button class="chip" data-d="'+d+'">'+d+' sekunder</button>').join('');
+$('k-times').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;kDur=+b.dataset.d;kReset()});
+function kReset(){
+  cancelAnimationFrame(kRaf);kState='idle';kCount=0;
+  document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===kDur));
+  $('k-pad').style.background='var(--pink)';
+  $('k-big').textContent='0';$('k-msg').textContent='Trykk for å starte';$('k-hint').textContent=kDur+' sekunder';
+  $('k-left').textContent=fmt(kDur,1)+' s';$('k-cps').textContent='–';
+  const b=store.get('klikk',{})[kDur];$('k-best').textContent=b!=null?b+' trykk':'–';
+}
+function kTick(){
+  const left=kDur-(now()-kStart)/1000;
+  if(left<=0)return kEnd();
+  $('k-left').textContent=fmt(left,1)+' s';
+  kRaf=requestAnimationFrame(kTick);
+}
+function kEnd(){
+  kState='done';kLock=now()+800;
+  $('k-left').textContent='0,0 s';
+  const cps=kCount/kDur;$('k-cps').textContent=fmt(cps,1);
+  const all=store.get('klikk',{});const rec=all[kDur]==null||kCount>all[kDur];
+  if(rec){all[kDur]=kCount;store.set('klikk',all)}
+  $('k-best').textContent=all[kDur]+' trykk';
+  $('k-pad').style.background='#10133a';
+  $('k-msg').textContent=(rec?'Ny rekord! ':'Tiden er ute! ')+fmt(cps,1)+' trykk per sekund';
+  $('k-hint').textContent='Trykk for å spille igjen';
+}
+tap($('k-pad'),()=>{
+  if(kState==='done'){if(now()<kLock)return;kReset();return}
+  if(kState==='idle'){kState='run';kStart=now();$('k-msg').textContent='Trykk! Trykk! Trykk!';$('k-hint').textContent='';kTick()}
+  kCount++;$('k-big').textContent=kCount;
+});
+
+const v=new URLSearchParams(location.search).get('v');if(v)$('ver').textContent='· Versjon '+v;
+rReset();rStats();sReset();kReset();show();
+}
+</script>
+</body>
+</html>
