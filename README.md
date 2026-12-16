@@ -11,7 +11,7 @@ Små hurtigspill for Windows:
 ## Last ned
 
 <p align="center">
-  <a href="https://github.com/sverreem/fujplay/releases/latest/download/FujPlay-Setup.exe"><img src="docs/last-ned-windows.svg" alt="Last ned FujPlay for Windows" width="340"></a>
+  <a href="https://github.com/sverreem/fujplay/releases/latest/download/FujPlay-Setup.exe"><img src="docs/last-ned-windows.svg" alt="Last ned FujPlay for Windows" width="1020"></a>
 </p>
 
 <p align="center">Windows 10 og 11 · 64-bit · Oppdaterer seg selv automatisk</p>
